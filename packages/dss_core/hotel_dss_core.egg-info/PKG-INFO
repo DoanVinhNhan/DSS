@@ -1,0 +1,15 @@
+Metadata-Version: 2.4
+Name: hotel-dss-core
+Version: 0.1.0
+Summary: Shared domain, feature engineering and inference code for the hotel DSS
+Requires-Python: <3.14,>=3.11
+Requires-Dist: joblib==1.5.3
+Requires-Dist: numpy==2.3.5
+Requires-Dist: pandas==2.2.3
+Requires-Dist: pydantic==2.13.4
+Requires-Dist: PyYAML<7,>=6.0.2
+Requires-Dist: scikit-learn==1.8.0
+Requires-Dist: lightgbm==4.6.0
+Requires-Dist: xgboost==3.1.3
+Requires-Dist: pmdarima==2.1.1
+Requires-Dist: statsmodels==0.14.6

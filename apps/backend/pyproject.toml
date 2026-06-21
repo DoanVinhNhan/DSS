@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=75", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "hotel-dss-backend"
+version = "0.1.0"
+description = "FastAPI orchestration backend for the hotel DSS"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+  "fastapi==0.128.2",
+  "uvicorn[standard]>=0.35,<1",
+  "httpx>=0.28,<1",
+  "python-multipart>=0.0.20,<1",
+  "pydantic-settings>=2.10,<3",
+  "prometheus-client>=0.22,<1",
+  "PyYAML>=6.0.2,<7",
+  "hotel-dss-core==0.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "pytest>=8.4,<9",
+  "pytest-asyncio>=1.1,<2",
+  "ruff>=0.12,<1",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["app*"]
+
+[tool.pytest.ini_options]
+pythonpath = [".", "../../packages/dss_core"]
+markers = ["slow: loads large serialized model artifacts"]

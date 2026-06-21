@@ -1,0 +1,134 @@
+version: 1.0.0
+rules:
+  low:
+    low:
+      accept_booking: true
+      confirmation_channel: automatic
+      deposit_required: false
+      overbooking_policy: controlled
+      watchlist: false
+      reason_codes: [LOW_CANCELLATION_RISK, LOW_OCCUPANCY]
+      message: Chấp nhận booking và có thể áp dụng overbooking có kiểm soát.
+    medium:
+      accept_booking: true
+      confirmation_channel: email
+      deposit_required: false
+      overbooking_policy: light
+      watchlist: false
+      reason_codes: [LOW_CANCELLATION_RISK, MEDIUM_OCCUPANCY]
+      message: Chấp nhận booking, xác nhận tự động và chỉ overbooking nhẹ.
+    high:
+      accept_booking: true
+      confirmation_channel: email
+      deposit_required: false
+      overbooking_policy: prohibited
+      watchlist: false
+      reason_codes: [LOW_CANCELLATION_RISK, HIGH_OCCUPANCY]
+      message: Chấp nhận booking nhưng không overbooking vì công suất cao.
+    critical:
+      accept_booking: true
+      confirmation_channel: phone
+      deposit_required: false
+      overbooking_policy: prohibited
+      watchlist: true
+      reason_codes: [LOW_CANCELLATION_RISK, CRITICAL_OCCUPANCY]
+      message: Chấp nhận có điều kiện, xác nhận lại và theo dõi sát công suất.
+  medium:
+    low:
+      accept_booking: true
+      confirmation_channel: email
+      deposit_required: false
+      overbooking_policy: controlled
+      watchlist: true
+      reason_codes: [MEDIUM_CANCELLATION_RISK, LOW_OCCUPANCY]
+      message: Chấp nhận booking, xác nhận lại qua email và đưa vào danh sách theo dõi.
+    medium:
+      accept_booking: true
+      confirmation_channel: email
+      deposit_required: false
+      overbooking_policy: light
+      watchlist: true
+      reason_codes: [MEDIUM_CANCELLATION_RISK, MEDIUM_OCCUPANCY]
+      message: Chấp nhận booking, xác nhận lại và giới hạn overbooking.
+    high:
+      accept_booking: true
+      confirmation_channel: phone
+      deposit_required: true
+      overbooking_policy: prohibited
+      watchlist: true
+      reason_codes: [MEDIUM_CANCELLATION_RISK, HIGH_OCCUPANCY]
+      message: Yêu cầu đặt cọc, gọi điện xác nhận và không overbooking.
+    critical:
+      accept_booking: true
+      confirmation_channel: phone
+      deposit_required: true
+      overbooking_policy: prohibited
+      watchlist: true
+      reason_codes: [MEDIUM_CANCELLATION_RISK, CRITICAL_OCCUPANCY]
+      message: Chỉ chấp nhận khi đặt cọc và xác nhận thủ công.
+  high:
+    low:
+      accept_booking: true
+      confirmation_channel: phone
+      deposit_required: true
+      overbooking_policy: controlled
+      watchlist: true
+      reason_codes: [HIGH_CANCELLATION_RISK, LOW_OCCUPANCY]
+      message: Chấp nhận với đặt cọc; công suất thấp cho phép bù rủi ro hủy.
+    medium:
+      accept_booking: true
+      confirmation_channel: phone
+      deposit_required: true
+      overbooking_policy: light
+      watchlist: true
+      reason_codes: [HIGH_CANCELLATION_RISK, MEDIUM_OCCUPANCY]
+      message: Chấp nhận có điều kiện, yêu cầu đặt cọc và giới hạn overbooking.
+    high:
+      accept_booking: true
+      confirmation_channel: phone
+      deposit_required: true
+      overbooking_policy: prohibited
+      watchlist: true
+      reason_codes: [HIGH_CANCELLATION_RISK, HIGH_OCCUPANCY]
+      message: Yêu cầu đặt cọc, xác nhận thủ công và không overbooking.
+    critical:
+      accept_booking: false
+      confirmation_channel: phone
+      deposit_required: true
+      overbooking_policy: prohibited
+      watchlist: true
+      reason_codes: [HIGH_CANCELLATION_RISK, CRITICAL_OCCUPANCY]
+      message: Hạn chế nhận booking; chỉ duyệt ngoại lệ sau xác nhận và đặt cọc.
+  very_high:
+    low:
+      accept_booking: true
+      confirmation_channel: phone
+      deposit_required: true
+      overbooking_policy: controlled
+      watchlist: true
+      reason_codes: [VERY_HIGH_CANCELLATION_RISK, LOW_OCCUPANCY]
+      message: Chấp nhận có điều kiện để tận dụng công suất thấp, bắt buộc đặt cọc.
+    medium:
+      accept_booking: true
+      confirmation_channel: phone
+      deposit_required: true
+      overbooking_policy: prohibited
+      watchlist: true
+      reason_codes: [VERY_HIGH_CANCELLATION_RISK, MEDIUM_OCCUPANCY]
+      message: Chỉ chấp nhận sau xác nhận điện thoại và đặt cọc.
+    high:
+      accept_booking: false
+      confirmation_channel: phone
+      deposit_required: true
+      overbooking_policy: prohibited
+      watchlist: true
+      reason_codes: [VERY_HIGH_CANCELLATION_RISK, HIGH_OCCUPANCY]
+      message: Tạm hạn chế booking; chỉ duyệt ngoại lệ có đặt cọc đầy đủ.
+    critical:
+      accept_booking: false
+      confirmation_channel: phone
+      deposit_required: true
+      overbooking_policy: prohibited
+      watchlist: true
+      reason_codes: [VERY_HIGH_CANCELLATION_RISK, CRITICAL_OCCUPANCY]
+      message: Từ chối hoặc chuyển sang danh sách chờ vì rủi ro hủy và quá tải đều cao.

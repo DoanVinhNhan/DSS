@@ -1,0 +1,1009 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Hotel DSS API",
+    "description": "API điều phối dự đoán hủy phòng, dự báo công suất và khuyến nghị DSS.",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "summary": "Health",
+        "operationId": "health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthStatus"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/models": {
+      "get": {
+        "summary": "Models",
+        "operationId": "models_api_v1_models_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": true,
+                  "type": "object",
+                  "title": "Response Models Api V1 Models Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cancellations/predict": {
+      "post": {
+        "summary": "Predict Cancellation",
+        "operationId": "predict_cancellation_api_v1_cancellations_predict_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BookingInput"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CancellationPrediction"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cancellations/batch": {
+      "post": {
+        "summary": "Predict Cancellation Batch",
+        "operationId": "predict_cancellation_batch_api_v1_cancellations_batch_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CancellationBatchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CancellationBatchResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/cancellations/batch-csv": {
+      "post": {
+        "summary": "Predict Cancellation Csv",
+        "operationId": "predict_cancellation_csv_api_v1_cancellations_batch_csv_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_predict_cancellation_csv_api_v1_cancellations_batch_csv_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/occupancy/forecast": {
+      "post": {
+        "summary": "Forecast Occupancy",
+        "operationId": "forecast_occupancy_api_v1_occupancy_forecast_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ForecastRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ForecastResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/decisions/full-analysis": {
+      "post": {
+        "summary": "Full Analysis",
+        "operationId": "full_analysis_api_v1_decisions_full_analysis_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/FullAnalysisRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/FullAnalysisResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/audit/recent": {
+      "get": {
+        "summary": "Recent Audit",
+        "operationId": "recent_audit_api_v1_audit_recent_get",
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": false,
+            "schema": {
+              "type": "integer",
+              "maximum": 200,
+              "minimum": 1,
+              "default": 20,
+              "title": "Limit"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {}
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/": {
+      "get": {
+        "summary": "Root",
+        "operationId": "root__get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "additionalProperties": {
+                    "type": "string"
+                  },
+                  "type": "object",
+                  "title": "Response Root  Get"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "AnalysisTrace": {
+        "properties": {
+          "request_id": {
+            "type": "string",
+            "title": "Request Id"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time",
+            "title": "Created At"
+          },
+          "cancellation_model": {
+            "$ref": "#/components/schemas/ModelTrace"
+          },
+          "occupancy_model": {
+            "$ref": "#/components/schemas/ModelTrace"
+          },
+          "decision_policy_version": {
+            "type": "string",
+            "title": "Decision Policy Version"
+          }
+        },
+        "type": "object",
+        "required": [
+          "request_id",
+          "created_at",
+          "cancellation_model",
+          "occupancy_model",
+          "decision_policy_version"
+        ],
+        "title": "AnalysisTrace"
+      },
+      "Body_predict_cancellation_csv_api_v1_cancellations_batch_csv_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "title": "File"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_predict_cancellation_csv_api_v1_cancellations_batch_csv_post"
+      },
+      "BookingInput": {
+        "properties": {
+          "hotel": {
+            "type": "string",
+            "enum": [
+              "City Hotel",
+              "Resort Hotel"
+            ],
+            "title": "Hotel",
+            "default": "City Hotel"
+          },
+          "arrival_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Arrival Date"
+          },
+          "lead_time": {
+            "type": "integer",
+            "maximum": 1000.0,
+            "minimum": 0.0,
+            "title": "Lead Time",
+            "default": 30
+          },
+          "stays_in_weekend_nights": {
+            "type": "integer",
+            "maximum": 30.0,
+            "minimum": 0.0,
+            "title": "Stays In Weekend Nights",
+            "default": 1
+          },
+          "stays_in_week_nights": {
+            "type": "integer",
+            "maximum": 60.0,
+            "minimum": 0.0,
+            "title": "Stays In Week Nights",
+            "default": 2
+          },
+          "adults": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 0.0,
+            "title": "Adults",
+            "default": 2
+          },
+          "children": {
+            "type": "number",
+            "maximum": 20.0,
+            "minimum": 0.0,
+            "title": "Children",
+            "default": 0
+          },
+          "babies": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": 0.0,
+            "title": "Babies",
+            "default": 0
+          },
+          "meal": {
+            "type": "string",
+            "title": "Meal",
+            "default": "BB"
+          },
+          "country": {
+            "type": "string",
+            "title": "Country",
+            "default": "PRT"
+          },
+          "market_segment": {
+            "type": "string",
+            "title": "Market Segment",
+            "default": "Online TA"
+          },
+          "distribution_channel": {
+            "type": "string",
+            "title": "Distribution Channel",
+            "default": "TA/TO"
+          },
+          "is_repeated_guest": {
+            "type": "integer",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Is Repeated Guest",
+            "default": 0
+          },
+          "previous_cancellations": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Previous Cancellations",
+            "default": 0
+          },
+          "previous_bookings_not_canceled": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Previous Bookings Not Canceled",
+            "default": 0
+          },
+          "reserved_room_type": {
+            "type": "string",
+            "title": "Reserved Room Type",
+            "default": "A"
+          },
+          "assigned_room_type": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Assigned Room Type"
+          },
+          "booking_changes": {
+            "type": "integer",
+            "maximum": 100.0,
+            "minimum": 0.0,
+            "title": "Booking Changes",
+            "default": 0
+          },
+          "deposit_type": {
+            "type": "string",
+            "title": "Deposit Type",
+            "default": "No Deposit"
+          },
+          "agent": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Agent"
+          },
+          "company": {
+            "anyOf": [
+              {
+                "type": "number"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Company"
+          },
+          "days_in_waiting_list": {
+            "type": "integer",
+            "maximum": 1000.0,
+            "minimum": 0.0,
+            "title": "Days In Waiting List",
+            "default": 0
+          },
+          "customer_type": {
+            "type": "string",
+            "title": "Customer Type",
+            "default": "Transient"
+          },
+          "adr": {
+            "type": "number",
+            "maximum": 10000.0,
+            "minimum": 0.0,
+            "title": "Adr",
+            "default": 100.0
+          },
+          "required_car_parking_spaces": {
+            "type": "integer",
+            "maximum": 10.0,
+            "minimum": 0.0,
+            "title": "Required Car Parking Spaces",
+            "default": 0
+          },
+          "total_of_special_requests": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 0.0,
+            "title": "Total Of Special Requests",
+            "default": 0
+          }
+        },
+        "additionalProperties": false,
+        "type": "object",
+        "required": [
+          "arrival_date"
+        ],
+        "title": "BookingInput",
+        "description": "Business-facing booking payload.\n\nDate-derived and aggregate features are generated server-side so the browser never\nneeds to know the exact training schema."
+      },
+      "CancellationBatchRequest": {
+        "properties": {
+          "records": {
+            "items": {
+              "$ref": "#/components/schemas/BookingInput"
+            },
+            "type": "array",
+            "maxItems": 5000,
+            "minItems": 1,
+            "title": "Records"
+          }
+        },
+        "type": "object",
+        "required": [
+          "records"
+        ],
+        "title": "CancellationBatchRequest"
+      },
+      "CancellationBatchResponse": {
+        "properties": {
+          "predictions": {
+            "items": {
+              "$ref": "#/components/schemas/CancellationPrediction"
+            },
+            "type": "array",
+            "title": "Predictions"
+          }
+        },
+        "type": "object",
+        "required": [
+          "predictions"
+        ],
+        "title": "CancellationBatchResponse"
+      },
+      "CancellationPrediction": {
+        "properties": {
+          "cancel_probability": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Cancel Probability"
+          },
+          "predicted_class": {
+            "type": "integer",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Predicted Class"
+          },
+          "threshold": {
+            "type": "number",
+            "maximum": 1.0,
+            "minimum": 0.0,
+            "title": "Threshold"
+          },
+          "risk_level": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "very_high"
+            ],
+            "title": "Risk Level"
+          },
+          "warnings": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Warnings"
+          },
+          "model": {
+            "$ref": "#/components/schemas/ModelTrace"
+          }
+        },
+        "type": "object",
+        "required": [
+          "cancel_probability",
+          "predicted_class",
+          "threshold",
+          "risk_level",
+          "model"
+        ],
+        "title": "CancellationPrediction"
+      },
+      "ForecastPoint": {
+        "properties": {
+          "date": {
+            "type": "string",
+            "format": "date",
+            "title": "Date"
+          },
+          "predicted_rooms": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Predicted Rooms"
+          },
+          "capacity": {
+            "type": "integer",
+            "minimum": 1.0,
+            "title": "Capacity"
+          },
+          "occupancy_rate": {
+            "type": "number",
+            "minimum": 0.0,
+            "title": "Occupancy Rate"
+          },
+          "occupancy_level": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ],
+            "title": "Occupancy Level"
+          }
+        },
+        "type": "object",
+        "required": [
+          "date",
+          "predicted_rooms",
+          "capacity",
+          "occupancy_rate",
+          "occupancy_level"
+        ],
+        "title": "ForecastPoint"
+      },
+      "ForecastRequest": {
+        "properties": {
+          "model_id": {
+            "type": "string",
+            "enum": [
+              "sarima",
+              "lightgbm",
+              "xgboost",
+              "precomputed"
+            ],
+            "title": "Model Id",
+            "default": "sarima"
+          },
+          "start_date": {
+            "anyOf": [
+              {
+                "type": "string",
+                "format": "date"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Start Date"
+          },
+          "horizon": {
+            "type": "integer",
+            "maximum": 365.0,
+            "minimum": 1.0,
+            "title": "Horizon",
+            "default": 30
+          },
+          "capacity": {
+            "type": "integer",
+            "maximum": 10000.0,
+            "minimum": 1.0,
+            "title": "Capacity",
+            "default": 450
+          },
+          "mode": {
+            "type": "string",
+            "enum": [
+              "live",
+              "precomputed"
+            ],
+            "title": "Mode",
+            "default": "live"
+          }
+        },
+        "type": "object",
+        "title": "ForecastRequest"
+      },
+      "ForecastResponse": {
+        "properties": {
+          "model_id": {
+            "type": "string",
+            "title": "Model Id"
+          },
+          "model": {
+            "$ref": "#/components/schemas/ModelTrace"
+          },
+          "training_end": {
+            "type": "string",
+            "format": "date",
+            "title": "Training End"
+          },
+          "start_date": {
+            "type": "string",
+            "format": "date",
+            "title": "Start Date"
+          },
+          "horizon": {
+            "type": "integer",
+            "title": "Horizon"
+          },
+          "experimental": {
+            "type": "boolean",
+            "title": "Experimental",
+            "default": false
+          },
+          "points": {
+            "items": {
+              "$ref": "#/components/schemas/ForecastPoint"
+            },
+            "type": "array",
+            "title": "Points"
+          }
+        },
+        "type": "object",
+        "required": [
+          "model_id",
+          "model",
+          "training_end",
+          "start_date",
+          "horizon",
+          "points"
+        ],
+        "title": "ForecastResponse"
+      },
+      "FullAnalysisRequest": {
+        "properties": {
+          "booking": {
+            "$ref": "#/components/schemas/BookingInput"
+          },
+          "forecast_model": {
+            "type": "string",
+            "title": "Forecast Model",
+            "default": "sarima"
+          },
+          "capacity": {
+            "type": "integer",
+            "maximum": 10000.0,
+            "minimum": 1.0,
+            "title": "Capacity",
+            "default": 450
+          }
+        },
+        "type": "object",
+        "required": [
+          "booking"
+        ],
+        "title": "FullAnalysisRequest"
+      },
+      "FullAnalysisResponse": {
+        "properties": {
+          "booking": {
+            "$ref": "#/components/schemas/BookingInput"
+          },
+          "cancellation": {
+            "$ref": "#/components/schemas/CancellationPrediction"
+          },
+          "occupancy": {
+            "$ref": "#/components/schemas/ForecastResponse"
+          },
+          "max_occupancy_rate": {
+            "type": "number",
+            "title": "Max Occupancy Rate"
+          },
+          "max_occupancy_level": {
+            "type": "string",
+            "enum": [
+              "low",
+              "medium",
+              "high",
+              "critical"
+            ],
+            "title": "Max Occupancy Level"
+          },
+          "critical_dates": {
+            "items": {
+              "type": "string",
+              "format": "date"
+            },
+            "type": "array",
+            "title": "Critical Dates"
+          },
+          "recommendation": {
+            "$ref": "#/components/schemas/Recommendation"
+          },
+          "trace": {
+            "$ref": "#/components/schemas/AnalysisTrace"
+          }
+        },
+        "type": "object",
+        "required": [
+          "booking",
+          "cancellation",
+          "occupancy",
+          "max_occupancy_rate",
+          "max_occupancy_level",
+          "critical_dates",
+          "recommendation",
+          "trace"
+        ],
+        "title": "FullAnalysisResponse"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthStatus": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": [
+              "ok",
+              "degraded",
+              "error"
+            ],
+            "title": "Status"
+          },
+          "service": {
+            "type": "string",
+            "title": "Service"
+          },
+          "details": {
+            "additionalProperties": true,
+            "type": "object",
+            "title": "Details"
+          }
+        },
+        "type": "object",
+        "required": [
+          "status",
+          "service"
+        ],
+        "title": "HealthStatus"
+      },
+      "ModelTrace": {
+        "properties": {
+          "name": {
+            "type": "string",
+            "title": "Name"
+          },
+          "version": {
+            "type": "string",
+            "title": "Version"
+          },
+          "artifact_sha256": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Artifact Sha256"
+          },
+          "source": {
+            "type": "string",
+            "enum": [
+              "local",
+              "mlflow",
+              "remote"
+            ],
+            "title": "Source",
+            "default": "local"
+          }
+        },
+        "type": "object",
+        "required": [
+          "name",
+          "version"
+        ],
+        "title": "ModelTrace"
+      },
+      "Recommendation": {
+        "properties": {
+          "accept_booking": {
+            "type": "boolean",
+            "title": "Accept Booking"
+          },
+          "confirmation_channel": {
+            "type": "string",
+            "title": "Confirmation Channel"
+          },
+          "deposit_required": {
+            "type": "boolean",
+            "title": "Deposit Required"
+          },
+          "overbooking_policy": {
+            "type": "string",
+            "title": "Overbooking Policy"
+          },
+          "watchlist": {
+            "type": "boolean",
+            "title": "Watchlist"
+          },
+          "reason_codes": {
+            "items": {
+              "type": "string"
+            },
+            "type": "array",
+            "title": "Reason Codes"
+          },
+          "message": {
+            "type": "string",
+            "title": "Message"
+          }
+        },
+        "type": "object",
+        "required": [
+          "accept_booking",
+          "confirmation_channel",
+          "deposit_required",
+          "overbooking_policy",
+          "watchlist",
+          "reason_codes",
+          "message"
+        ],
+        "title": "Recommendation"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  }
+}

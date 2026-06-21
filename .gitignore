@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.venv/
+node_modules/
+.next/
+.env
+runtime/
+mlruns/
+.DS_Store
+*.log
+*.pkl

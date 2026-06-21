@@ -1,0 +1,29 @@
+models:
+  cancellation:
+    id: p1_stacking_fast_v1
+    name: hotel-cancellation-classifier
+    version: legacy-fast-v1
+    status: active
+    artifact: artifacts/problem1/stacking_pipeline.pkl
+    threshold: 0.79
+    schema: booking_input_v1
+    expected_features: 33
+    metrics:
+      roc_auc: 0.9206788387685712
+      accuracy: 0.8285812566885797
+      precision: 0.6391847603441213
+      recall: 0.8664445369984729
+      f1: 0.7356633464961395
+  occupancy:
+    sarima:
+      status: active
+      artifact: artifacts/problem2/sarima.pkl
+      training_end: 2017-08-31
+    lightgbm:
+      status: experimental
+      artifact: artifacts/problem2/lightgbm.pkl
+      training_end: 2017-08-31
+    xgboost:
+      status: experimental
+      artifact: artifacts/problem2/xgboost.pkl
+      training_end: 2017-08-31

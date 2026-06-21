@@ -1,0 +1,12 @@
+{
+    "n_estimators": 400,
+    "learning_rate": 0.016229930243731157,
+    "num_leaves": 56,
+    "max_depth": 5,
+    "min_child_samples": 45,
+    "subsample": 0.7309556918537392,
+    "colsample_bytree": 0.989112781889315,
+    "random_state": 42,
+    "n_jobs": -1,
+    "verbosity": -1
+}

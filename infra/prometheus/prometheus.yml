@@ -1,0 +1,13 @@
+global:
+  scrape_interval: 15s
+scrape_configs:
+  - job_name: hotel-dss-backend
+    metrics_path: /metrics
+    static_configs:
+      - targets: ["backend:8000"]
+  - job_name: cancellation-model
+    static_configs:
+      - targets: ["cancellation-model:3001"]
+  - job_name: occupancy-model
+    static_configs:
+      - targets: ["occupancy-model:3002"]
